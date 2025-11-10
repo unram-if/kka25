@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <title>Manajemen Siswa</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="stylesheet" href="css/style.css" />
+  <script defer src="js/config.js"></script>
+  <script defer src="js/main.js"></script>
+</head>
+<body>
+  <header>
+    <h1>Manajemen Siswa</h1>
+    <nav>
+      <a href="index.html">Dashboard</a>
+      <a href="students.html" class="active">Siswa</a>
+      <a href="attendance.html">Absensi</a>
+      <a href="grades.html">Nilai</a>
+      <a href="notes.html">Catatan</a>
+    </nav>
+  </header>
+  <main>
+    <section class="card">
+      <h2>Tambah / Ubah Siswa</h2>
+      <form id="formStudent">
+        <input type="hidden" id="studentId" />
+        <div class="row">
+          <label>Nama</label>
+          <input id="studentNama" placeholder="Nama lengkap" required />
+        </div>
+        <div class="row">
+          <label>NIS</label>
+          <input id="studentNis" placeholder="Nomor Induk Siswa" required />
+        </div>
+        <div class="row">
+          <label>Kelas</label>
+          <input id="studentKelas" placeholder="Misal: 8A" required />
+        </div>
+        <div class="row">
+          <label>Foto (URL opsional)</label>
+          <input id="studentFoto" placeholder="https://..." />
+        </div>
+        <div class="row actions">
+          <button type="submit">Simpan</button>
+          <button type="button" id="btnReset">Reset</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2>Daftar Siswa</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>NIS</th>
+            <th>Nama</th>
+            <th>Kelas</th>
+            <th>Foto</th>
+            <th>Aksi</th>
+          </tr>
+        </thead>
+        <tbody id="tblStudentsBody"></tbody>
+      </table>
+    </section>
+  </main>
+</body>
+</html>
