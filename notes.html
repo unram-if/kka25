@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Catatan Guru</title>
+    <link rel="stylesheet" href="./css/style.css" />
+    <script src="https://cdn.jsdelivr.net/npm/sql.js@1.10.2/dist/sql-wasm.js"></script>
+  </head>
+  <body data-page="notes">
+    <header class="topbar">
+      <h1>Catatan Perilaku & Perkembangan</h1>
+      <nav>
+        <a href="./index.html">Dashboard</a>
+        <a href="./students.html">Siswa</a>
+        <a href="./attendance.html">Absensi</a>
+        <a href="./grades.html">Nilai</a>
+        <a href="./notes.html" class="active">Catatan</a>
+        <a href="#" id="btn-logout">Keluar</a>
+      </nav>
+    </header>
+
+    <main class="container">
+      <section class="panel">
+        <h2>Tambah Catatan</h2>
+        <form id="form-note" class="form-grid">
+          <label>
+            Siswa
+            <select id="note-student" required></select>
+          </label>
+          <label>
+            Tanggal
+            <input type="date" id="note-date" required />
+          </label>
+          <label class="col-span-2">
+            Catatan
+            <textarea id="note-text" rows="3" placeholder="Ringkas, objektif, dan spesifik" required></textarea>
+          </label>
+          <div class="actions col-span-2">
+            <button type="submit" class="btn primary">Simpan Catatan</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="panel">
+        <h2>Daftar Catatan Siswa</h2>
+        <div class="form-row">
+          <label>
+            Pilih Siswa
+            <select id="filter-note-student"></select>
+          </label>
+          <div class="actions">
+            <button class="btn" id="btn-ai">Buat Ringkasan Otomatis (Opsional)</button>
+          </div>
+        </div>
+        <div id="ai-output" class="ai-output" hidden></div>
+        <div class="table-responsive">
+          <table class="table" id="table-notes">
+            <thead>
+              <tr>
+                <th>Tanggal</th>
+                <th>Catatan</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">Fitur AI opsional, butuh API key OpenAI</footer>
+
+    <script src="./js/config.js"></script>
+    <script src="./js/main.js"></script>
+    <script>
+      if (window.initNotesPage) window.initNotesPage();
+    </script>
+  </body>
+  </html>

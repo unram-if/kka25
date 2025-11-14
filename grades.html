@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Nilai</title>
+    <link rel="stylesheet" href="./css/style.css" />
+    <script src="https://cdn.jsdelivr.net/npm/sql.js@1.10.2/dist/sql-wasm.js"></script>
+  </head>
+  <body data-page="grades">
+    <header class="topbar">
+      <h1>Nilai Siswa</h1>
+      <nav>
+        <a href="./index.html">Dashboard</a>
+        <a href="./students.html">Siswa</a>
+        <a href="./attendance.html">Absensi</a>
+        <a href="./grades.html" class="active">Nilai</a>
+        <a href="./notes.html">Catatan</a>
+        <a href="#" id="btn-logout">Keluar</a>
+      </nav>
+    </header>
+
+    <main class="container">
+      <section class="panel">
+        <h2>Input Nilai</h2>
+        <form id="form-nilai" class="form-grid">
+          <label>
+            Siswa
+            <select id="nilai-student" required></select>
+          </label>
+          <label>
+            Jenis
+            <select id="nilai-type" required>
+              <option value="tugas">Tugas</option>
+              <option value="ujian">Ujian</option>
+              <option value="proyek">Proyek</option>
+            </select>
+          </label>
+          <label>
+            Judul/Keterangan
+            <input type="text" id="nilai-title" placeholder="Misal: Tugas Bab 2" required />
+          </label>
+          <label>
+            Nilai (0-100)
+            <input type="number" min="0" max="100" id="nilai-score" required />
+          </label>
+          <label>
+            Tanggal
+            <input type="date" id="nilai-date" required />
+          </label>
+          <div class="actions">
+            <button type="submit" class="btn primary">Simpan Nilai</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="panel">
+        <h2>Daftar Nilai Siswa</h2>
+        <div class="form-row">
+          <label>
+            Pilih Siswa
+            <select id="filter-student"></select>
+          </label>
+          <div class="stat">
+            Rata-rata: <span id="avg-student">-</span>
+          </div>
+        </div>
+        <div class="table-responsive">
+          <table class="table" id="table-nilai">
+            <thead>
+              <tr>
+                <th>Tanggal</th>
+                <th>Jenis</th>
+                <th>Judul</th>
+                <th>Nilai</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">Nilai tersimpan lokal, dihitung di browser</footer>
+
+    <script src="./js/config.js"></script>
+    <script src="./js/main.js"></script>
+    <script>
+      if (window.initGradesPage) window.initGradesPage();
+    </script>
+  </body>
+  </html>

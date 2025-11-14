@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Masuk - Aplikasi Kelas</title>
+    <link rel="stylesheet" href="./css/style.css" />
+    <script src="https://cdn.jsdelivr.net/npm/sql.js@1.10.2/dist/sql-wasm.js"></script>
+  </head>
+  <body data-page="login">
+    <header class="topbar">
+      <h1>Masuk</h1>
+      <nav>
+        <a href="./login.html" class="active">Login</a>
+      </nav>
+    </header>
+
+    <main class="container">
+      <section class="panel">
+        <h2>Pilih Peran</h2>
+        <div class="actions" role="tablist" aria-label="Pilih Peran">
+          <button class="btn primary" id="tab-guru" aria-selected="true">Guru</button>
+          <button class="btn" id="tab-siswa" aria-selected="false">Siswa</button>
+        </div>
+      </section>
+
+      <section class="panel" id="panel-guru">
+        <h2>Masuk sebagai Guru</h2>
+        <form id="form-guru" class="form-grid">
+          <label class="col-span-2">
+            Kode Akses Guru
+            <input type="password" id="guru-passcode" placeholder="Masukkan kode akses" required />
+          </label>
+          <div class="actions">
+            <button type="submit" class="btn primary">Masuk</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="panel" id="panel-siswa" hidden>
+        <h2>Masuk sebagai Siswa</h2>
+        <form id="form-siswa-login" class="form-grid">
+          <label class="col-span-2">
+            NIS
+            <input type="text" id="login-nis" placeholder="Masukkan NIS Anda" required />
+          </label>
+          <div class="actions">
+            <button type="submit" class="btn primary">Masuk</button>
+          </div>
+        </form>
+      </section>
+    </main>
+
+    <footer class="footer">Gunakan peran yang sesuai. Data tersimpan lokal.</footer>
+
+    <script src="./js/config.js"></script>
+    <script src="./js/main.js"></script>
+    <script>
+      if (window.initLoginPage) window.initLoginPage();
+    </script>
+  </body>
+  </html>

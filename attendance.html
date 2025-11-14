@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Absensi</title>
+    <link rel="stylesheet" href="./css/style.css" />
+    <script src="https://cdn.jsdelivr.net/npm/sql.js@1.10.2/dist/sql-wasm.js"></script>
+  </head>
+  <body data-page="attendance">
+    <header class="topbar">
+      <h1>Absensi Harian</h1>
+      <nav>
+        <a href="./index.html">Dashboard</a>
+        <a href="./students.html">Siswa</a>
+        <a href="./attendance.html" class="active">Absensi</a>
+        <a href="./grades.html">Nilai</a>
+        <a href="./notes.html">Catatan</a>
+        <a href="#" id="btn-logout">Keluar</a>
+      </nav>
+    </header>
+
+    <main class="container">
+      <section class="panel">
+        <h2>Tanggal Absensi</h2>
+        <div class="form-row">
+          <label>
+            Pilih Tanggal
+            <input type="date" id="attendance-date" />
+          </label>
+          <button class="btn" id="btn-load">Muat</button>
+          <button class="btn primary" id="btn-save">Simpan Absensi</button>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>Daftar Siswa</h2>
+        <div id="attendance-list" class="list"></div>
+      </section>
+
+      <section class="panel">
+        <h2>Rekap Tanggal Ini</h2>
+        <div id="rekap-hari-ini">-</div>
+      </section>
+    </main>
+
+    <footer class="footer">Tandai Hadir / Tidak Hadir</footer>
+
+    <script src="./js/config.js"></script>
+    <script src="./js/main.js"></script>
+    <script>
+      if (window.initAttendancePage) window.initAttendancePage();
+    </script>
+  </body>
+  </html>

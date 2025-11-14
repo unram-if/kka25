@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Manajemen Siswa</title>
+    <link rel="stylesheet" href="./css/style.css" />
+    <script src="https://cdn.jsdelivr.net/npm/sql.js@1.10.2/dist/sql-wasm.js"></script>
+  </head>
+  <body data-page="students">
+    <header class="topbar">
+      <h1>Manajemen Siswa</h1>
+      <nav>
+        <a href="./index.html">Dashboard</a>
+        <a href="./students.html" class="active">Siswa</a>
+        <a href="./attendance.html">Absensi</a>
+        <a href="./grades.html">Nilai</a>
+        <a href="./notes.html">Catatan</a>
+        <a href="#" id="btn-logout">Keluar</a>
+      </nav>
+    </header>
+
+    <main class="container">
+      <section class="panel">
+        <h2>Tambah / Ubah Siswa</h2>
+        <form id="form-siswa" class="form-grid">
+          <input type="hidden" id="student-id" />
+          <label>
+            Nama
+            <input type="text" id="student-name" placeholder="Nama lengkap" required />
+          </label>
+          <label>
+            NIS
+            <input type="text" id="student-nis" placeholder="Nomor Induk Siswa" required />
+          </label>
+          <label>
+            Kelas
+            <input type="text" id="student-class" placeholder="Contoh: 8A" required />
+          </label>
+          <label>
+            Foto (opsional)
+            <input type="file" id="student-photo" accept="image/*" />
+          </label>
+          <div class="actions">
+            <button type="submit" class="btn primary" id="btn-save">Simpan</button>
+            <button type="button" class="btn" id="btn-reset">Reset</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="panel">
+        <h2>Daftar Siswa</h2>
+        <div class="table-responsive">
+          <table class="table" id="table-siswa">
+            <thead>
+              <tr>
+                <th>Foto</th>
+                <th>Nama</th>
+                <th>NIS</th>
+                <th>Kelas</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">Semua data tersimpan lokal di browser</footer>
+
+    <script src="./js/config.js"></script>
+    <script src="./js/main.js"></script>
+    <script>
+      if (window.initStudentsPage) window.initStudentsPage();
+    </script>
+  </body>
+  </html>

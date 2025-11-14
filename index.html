@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard Kelas SMP</title>
+    <link rel="stylesheet" href="./css/style.css" />
+    <!-- sql.js untuk SQLite di browser -->
+    <script src="https://cdn.jsdelivr.net/npm/sql.js@1.10.2/dist/sql-wasm.js"></script>
+  </head>
+  <body data-page="dashboard">
+    <header class="topbar">
+      <h1>Pengelolaan Kelas SMP</h1>
+      <nav>
+        <a href="./index.html" class="active">Dashboard</a>
+        <a href="./students.html">Siswa</a>
+        <a href="./attendance.html">Absensi</a>
+        <a href="./grades.html">Nilai</a>
+        <a href="./notes.html">Catatan</a>
+        <a href="#" id="btn-logout">Keluar</a>
+      </nav>
+    </header>
+
+    <main class="container">
+      <section class="cards">
+        <div class="card">
+          <div class="card-title">Total Siswa</div>
+          <div id="total-siswa" class="card-value">0</div>
+        </div>
+        <div class="card">
+          <div class="card-title">Rata-rata Kehadiran</div>
+          <div id="avg-kehadiran" class="card-value">0%</div>
+        </div>
+        <div class="card">
+          <div class="card-title">Rata-rata Nilai</div>
+          <div id="avg-nilai" class="card-value">0</div>
+        </div>
+      </section>
+
+      <section>
+        <h2>Ringkasan</h2>
+        <p>
+          Gunakan menu di atas untuk mengelola data siswa, absensi, nilai,
+          serta catatan perilaku. Semua data tersimpan lokal di browser Anda.
+        </p>
+      </section>
+    </main>
+
+    <footer class="footer">Aplikasi sederhana untuk guru SMP</footer>
+
+    <script src="./js/config.js"></script>
+    <script src="./js/main.js"></script>
+    <script>
+      if (window.initDashboardPage) window.initDashboardPage();
+    </script>
+  </body>
+  </html>
